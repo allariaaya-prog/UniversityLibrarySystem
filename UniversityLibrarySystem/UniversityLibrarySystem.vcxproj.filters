@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="include">
+      <UniqueIdentifier>{370b327b-1968-4502-8fe4-b4d98881fc36}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="src\presentation">
+      <UniqueIdentifier>{c1a1cb30-7237-47c5-ac18-f4aee269ae02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\application">
+      <UniqueIdentifier>{e876dc61-f637-4e44-9a20-cf86a1e1e204}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\domain">
+      <UniqueIdentifier>{8c77e20a-2ef9-4169-8fb5-fc7006bc8937}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\infrastructure">
+      <UniqueIdentifier>{ff5ff835-ee7a-45bd-a45c-2d5bbf4b378e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\presentation">
+      <UniqueIdentifier>{5c3274cd-e2ef-4f10-ba41-25e75eebc7c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\application">
+      <UniqueIdentifier>{a3d5dbd9-d07e-4bd3-aeb6-0f17330a6c70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\domain">
+      <UniqueIdentifier>{47887bcb-0660-4ec9-98ae-9dbb4755b325}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\infrastructure">
+      <UniqueIdentifier>{02ccd0c6-8ebb-412b-a06d-6f311c33b515}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="data">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="tests">
+      <UniqueIdentifier>{c365715b-3fd0-4782-a9b0-729062dc0780}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="docs">
+      <UniqueIdentifier>{914de1cb-a0b9-499e-a6a6-4b0cb3f455e8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="consoleUI.cpp">
+      <Filter>src\presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuController.cpp">
+      <Filter>src\presentation</Filter>
+    </ClCompile>
+    <ClCompile Include="SearchService.cpp">
+      <Filter>src\application</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceService.cpp">
+      <Filter>src\application</Filter>
+    </ClCompile>
+    <ClCompile Include="Article.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
+    <ClCompile Include="Book.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
+    <ClCompile Include="User.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
+    <ClCompile Include="FileRepository.cpp">
+      <Filter>src\infrastructure</Filter>
+    </ClCompile>
+    <ClCompile Include="DataLoader.cpp">
+      <Filter>src\infrastructure</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="Resource.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Book.h">
+      <Filter>include\domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>include\domain</Filter>
+    </ClInclude>
+    <ClInclude Include="Article.h">
+      <Filter>include\domain</Filter>
+    </ClInclude>
+    <ClInclude Include="CatalogManager.h">
+      <Filter>include\application</Filter>
+    </ClInclude>
+    <ClInclude Include="SearchEngine.h">
+      <Filter>include\application</Filter>
+    </ClInclude>
+    <ClInclude Include="IResourceRepository.h">
+      <Filter>include\infrastructure</Filter>
+    </ClInclude>
+    <ClInclude Include="FileResourceRepository.h">
+      <Filter>include\infrastructure</Filter>
+    </ClInclude>
+    <ClInclude Include="ConsoleUI.h">
+      <Filter>include\presentation</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
