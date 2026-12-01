@@ -93,6 +93,9 @@
     <ClCompile Include="ResourceSorter.cpp">
       <Filter>src\domain</Filter>
     </ClCompile>
+    <ClCompile Include="DataManager.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
@@ -127,6 +130,9 @@
     </ClInclude>
     <ClInclude Include="ResourceSorter.h">
       <Filter>include\application</Filter>
+    </ClInclude>
+    <ClInclude Include="DataManager.h">
+      <Filter>include\domain</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

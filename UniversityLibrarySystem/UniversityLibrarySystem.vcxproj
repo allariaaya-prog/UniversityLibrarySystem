@@ -125,6 +125,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CatalogManager.cpp" />
+    <ClCompile Include="DataManager.cpp" />
     <ClCompile Include="Resource.cpp" />
     <ClCompile Include="ResourceFilter.cpp" />
     <ClCompile Include="ResourceSorter.cpp" />
@@ -148,6 +149,7 @@
     <ClInclude Include="Article.h" />
     <ClInclude Include="CatalogManager.h" />
     <ClInclude Include="ConsoleUI.h" />
+    <ClInclude Include="DataManager.h" />
     <ClInclude Include="FileResourceRepository.h" />
     <ClInclude Include="IResourceRepository.h" />
     <ClInclude Include="Resource.h" />
