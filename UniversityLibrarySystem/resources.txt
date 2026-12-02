@@ -1,0 +1,2 @@
+BOOK "B001" "Clean Code" "Robert C. Martin" 2008 "A book about software craftsmanship" "https://example.com/book" "9780132350884"
+ARTICLE "A001" "Software Engineering" "Ian Sommerville" 2020 "An academic article about software engineering" "https://example.com/article" "10.1234/example"

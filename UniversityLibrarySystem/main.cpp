@@ -1,7 +1,8 @@
-
 #include <iostream>
 #include <memory>
 #include <vector>
+#include <filesystem>
+
 
 #include "Book.h"
 #include "Article.h"
@@ -9,6 +10,8 @@
 #include "SearchEngine.h"
 #include "ResourceFilter.h"
 #include "ResourceSorter.h"
+#include "DataManager.h"
+
 
 using namespace std;
 
@@ -276,5 +279,15 @@ int main()
             << resource->getPublicationYear() << endl;
     }
 
-   
+
+    DataManager dataManager;
+
+    bool saved = dataManager.saveToFile(catalog, "resources.txt");
+
+    if (saved)
+        std::cout << "Resources saved successfully.\n";
+    else
+        std::cout << "Failed to save resources.\n";
+
+    std::cout << std::filesystem::current_path() << '\n';
 }
