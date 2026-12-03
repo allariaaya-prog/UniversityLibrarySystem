@@ -51,7 +51,7 @@
     <ClCompile Include="consoleUI.cpp">
       <Filter>src\presentation</Filter>
     </ClCompile>
-    <ClCompile Include="MenuController.cpp">
+    <ClCompile Include="LibraryService.cpp">
       <Filter>src\presentation</Filter>
     </ClCompile>
     <ClCompile Include="SearchService.cpp">
@@ -133,6 +133,9 @@
     </ClInclude>
     <ClInclude Include="DataManager.h">
       <Filter>include\domain</Filter>
+    </ClInclude>
+    <ClInclude Include="LibraryService.h">
+      <Filter>include\presentation</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

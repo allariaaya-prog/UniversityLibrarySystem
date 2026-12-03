@@ -2,9 +2,13 @@
 #include "DataManager.h"
 #include "Book.h"
 #include "Article.h"
+#include "Resource.h"
 
 #include <fstream>
 #include <iomanip>
+#include <memory>
+#include <string>
+#include <vector>
 
 
 bool DataManager::saveToFile(
@@ -53,4 +57,75 @@ bool DataManager::saveToFile(
     }
 
     return file.good();
+}
+
+
+bool DataManager::loadFromFile(
+    CatalogManager& catalog,
+    const std::string& filename
+) const
+{
+    std::ifstream file(filename);
+
+    if (!file.is_open())
+        return false;
+
+    std::string resourceType;
+
+    while (file >> resourceType)
+    {
+        std::string id;
+        std::string title;
+        std::string author;
+        int publicationYear;
+        std::string description;
+        std::string resourceUrl;
+        std::string specificField;
+
+        if (!(file >> std::quoted(id)
+            >> std::quoted(title)
+            >> std::quoted(author)
+            >> publicationYear
+            >> std::quoted(description)
+            >> std::quoted(resourceUrl)
+            >> std::quoted(specificField)))
+        {
+            return false;
+        }
+
+        std::unique_ptr<Resource> resource;
+
+        if (resourceType == "BOOK")
+        {
+            resource = std::make_unique<Book>(
+                id,
+                title,
+                author,
+                publicationYear,
+                description,
+                resourceUrl,
+                specificField
+            );
+        }
+        else if (resourceType == "ARTICLE")
+        {
+            resource = std::make_unique<Article>(
+                id,
+                title,
+                author,
+                publicationYear,
+                description,
+                resourceUrl,
+                specificField
+            );
+        }
+        else
+        {
+            return false;
+        }
+
+        catalog.addResource(resource);
+    }
+
+    return file.eof();
 }

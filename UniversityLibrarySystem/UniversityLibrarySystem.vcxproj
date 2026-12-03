@@ -136,7 +136,7 @@
     <ClCompile Include="DataLoader.cpp" />
     <ClCompile Include="FileRepository.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="MenuController.cpp" />
+    <ClCompile Include="LibraryService.cpp" />
     <ClCompile Include="Article.cpp" />
     <ClCompile Include="ResourceService.cpp" />
     <ClCompile Include="SearchService.cpp" />
@@ -152,6 +152,7 @@
     <ClInclude Include="DataManager.h" />
     <ClInclude Include="FileResourceRepository.h" />
     <ClInclude Include="IResourceRepository.h" />
+    <ClInclude Include="LibraryService.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="ResourceFilter.h" />
     <ClInclude Include="ResourceSorter.h" />
