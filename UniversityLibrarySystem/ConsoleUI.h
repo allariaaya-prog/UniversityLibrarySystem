@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include "LibraryService.h"
@@ -18,12 +17,13 @@ private:
     void handleBrowse();
     void handleFilter();
     void handleSort();
+    void handleSavedResources();
 
     void displayResources(
         const std::vector<const Resource*>& resources
-    ) const;
+    );
 
-    void displayResourceDetails(const Resource* resource) const;
+    void displayResourceDetails(const Resource* resource);
 
 public:
     void run();

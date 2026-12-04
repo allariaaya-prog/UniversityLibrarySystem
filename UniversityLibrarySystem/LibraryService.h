@@ -6,6 +6,8 @@
 #include "ResourceFilter.h"
 #include "ResourceSorter.h"
 #include "DataManager.h"
+#include "ExternalLinkOpener.h"
+#include "SavedResourceList.h"
 
 #include <memory>
 #include <string>
@@ -19,6 +21,8 @@ private:
     ResourceFilter resourceFilter;
     ResourceSorter resourceSorter;
     DataManager dataManager;
+    ExternalLinkOpener linkOpener;
+    SavedResourceList savedResourceList;
 
 public:
     bool addResource(std::unique_ptr<Resource>& resource);
@@ -43,4 +47,15 @@ public:
 
     bool loadResources(const std::string& filename);
     bool saveResources(const std::string& filename) const;
+    bool openResourceLink(const std::string& id) const;
+
+    bool saveResource(const std::string& resourceId);
+
+    bool removeSavedResource(const std::string& resourceId);
+
+    std::vector<const Resource*> getSavedResources() const;
+
+    bool loadSavedResources(const std::string& filename);
+
+    bool saveSavedResources(const std::string& filename) const;
 };

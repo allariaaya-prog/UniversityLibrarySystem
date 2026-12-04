@@ -96,6 +96,12 @@
     <ClCompile Include="DataManager.cpp">
       <Filter>src\domain</Filter>
     </ClCompile>
+    <ClCompile Include="ExternalLinkOpener.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
+    <ClCompile Include="SavedResourceList.cpp">
+      <Filter>src\domain</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
@@ -136,6 +142,12 @@
     </ClInclude>
     <ClInclude Include="LibraryService.h">
       <Filter>include\presentation</Filter>
+    </ClInclude>
+    <ClInclude Include="ExternalLinkOpener.h">
+      <Filter>include\application</Filter>
+    </ClInclude>
+    <ClInclude Include="SavedResourceList.h">
+      <Filter>include\application</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

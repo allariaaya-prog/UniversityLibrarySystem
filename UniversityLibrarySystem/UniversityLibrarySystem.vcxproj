@@ -126,9 +126,11 @@
   <ItemGroup>
     <ClCompile Include="CatalogManager.cpp" />
     <ClCompile Include="DataManager.cpp" />
+    <ClCompile Include="ExternalLinkOpener.cpp" />
     <ClCompile Include="Resource.cpp" />
     <ClCompile Include="ResourceFilter.cpp" />
     <ClCompile Include="ResourceSorter.cpp" />
+    <ClCompile Include="SavedResourceList.cpp" />
     <ClCompile Include="SearchEngine.cpp" />
     <ClCompile Include="User.cpp" />
     <ClCompile Include="Book.cpp" />
@@ -150,12 +152,14 @@
     <ClInclude Include="CatalogManager.h" />
     <ClInclude Include="ConsoleUI.h" />
     <ClInclude Include="DataManager.h" />
+    <ClInclude Include="ExternalLinkOpener.h" />
     <ClInclude Include="FileResourceRepository.h" />
     <ClInclude Include="IResourceRepository.h" />
     <ClInclude Include="LibraryService.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="ResourceFilter.h" />
     <ClInclude Include="ResourceSorter.h" />
+    <ClInclude Include="SavedResourceList.h" />
     <ClInclude Include="SearchEngine.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

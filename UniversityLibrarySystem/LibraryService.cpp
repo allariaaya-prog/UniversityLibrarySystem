@@ -54,3 +54,61 @@ bool LibraryService::saveResources(const std::string& filename) const
 {
     return dataManager.saveToFile(catalog, filename);
 }
+
+bool LibraryService::openResourceLink(const std::string& id) const
+{
+    const Resource* resource = catalog.getResourceById(id);
+
+    if (resource == nullptr)
+        return false;
+
+    return linkOpener.open(resource->getResourceUrl());
+}
+
+bool LibraryService::saveResource(const std::string& resourceId)
+{
+    // Verify that the resource exists in the catalog
+    if (catalog.getResourceById(resourceId) == nullptr)
+        return false;
+
+    return savedResourceList.addResource(resourceId);
+}
+
+
+bool LibraryService::removeSavedResource(const std::string& resourceId)
+{
+    return savedResourceList.removeResource(resourceId);
+}
+
+std::vector<const Resource*> LibraryService::getSavedResources() const
+{
+    std::vector<const Resource*> savedResources;
+
+    for (const std::string& id : savedResourceList.getSavedResourceIds())
+    {
+        const Resource* resource = catalog.getResourceById(id);
+
+        if (resource != nullptr)
+            savedResources.push_back(resource);
+    }
+
+    return savedResources;
+}
+
+
+bool LibraryService::loadSavedResources(const std::string& filename)
+{
+    return dataManager.loadSavedResources(
+        savedResourceList,
+        catalog,
+        filename
+    );
+}
+
+bool LibraryService::saveSavedResources(const std::string& filename) const
+{
+    return dataManager.saveSavedResources(
+        savedResourceList,
+        filename
+    );
+}

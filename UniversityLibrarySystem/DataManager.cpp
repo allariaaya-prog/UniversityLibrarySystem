@@ -129,3 +129,53 @@ bool DataManager::loadFromFile(
 
     return file.eof();
 }
+
+bool DataManager::saveSavedResources(
+    const SavedResourceList& savedList,
+    const std::string& filename
+) const
+{
+    std::ofstream file(filename);
+
+    if (!file.is_open())
+        return false;
+
+    for (const std::string& id : savedList.getSavedResourceIds())
+    {
+        file << std::quoted(id) << '\n';
+    }
+
+    return file.good();
+}
+
+
+bool DataManager::loadSavedResources(
+    SavedResourceList& savedList,
+    const CatalogManager& catalog,
+    const std::string& filename
+) const
+{
+    std::ifstream file(filename);
+
+    if (!file.is_open())
+        return false;
+
+    SavedResourceList loadedList;
+    std::string id;
+
+    while (file >> std::quoted(id))
+    {
+        // Ignore IDs that do not exist in the catalog
+        if (catalog.getResourceById(id) != nullptr)
+        {
+            loadedList.addResource(id);
+        }
+    }
+
+    if (!file.eof())
+        return false;
+
+    savedList = loadedList;
+
+    return true;
+}
