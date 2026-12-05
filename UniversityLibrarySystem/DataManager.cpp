@@ -179,3 +179,86 @@ bool DataManager::loadSavedResources(
 
     return true;
 }
+
+bool DataManager::exportSavedResourcesToCSV(
+    const SavedResourceList& savedList,
+    const CatalogManager& catalog,
+    const std::string& filename
+) const
+{
+    std::ofstream file(filename);
+
+    if (!file.is_open())
+        return false;
+
+    // Write CSV header
+    file << "ID,Type,Title,Author,PublicationYear,"
+        << "Description,ResourceURL,ISBN,DOI\n";
+
+    // Write a CSV field safely
+    auto writeField = [&file](const std::string& value)
+        {
+            file << '"';
+
+            for (char ch : value)
+            {
+                if (ch == '"')
+                    file << "\"\"";
+                else
+                    file << ch;
+            }
+
+            file << '"';
+        };
+
+    for (const std::string& id : savedList.getSavedResourceIds())
+    {
+        const Resource* resource = catalog.getResourceById(id);
+
+        if (resource == nullptr)
+            continue;
+
+        std::string type;
+        std::string isbn;
+        std::string doi;
+
+        if (const Book* book = dynamic_cast<const Book*>(resource))
+        {
+            type = "Book";
+            isbn = book->getIsbn();
+        }
+        else if (const Article* article = dynamic_cast<const Article*>(resource))
+        {
+            type = "Article";
+            doi = article->getDoi();
+        }
+
+        writeField(resource->getId());
+        file << ',';
+
+        writeField(type);
+        file << ',';
+
+        writeField(resource->getTitle());
+        file << ',';
+
+        writeField(resource->getAuthor());
+        file << ',';
+
+        file << resource->getPublicationYear() << ',';
+
+        writeField(resource->getDescription());
+        file << ',';
+
+        writeField(resource->getResourceUrl());
+        file << ',';
+
+        writeField(isbn);
+        file << ',';
+
+        writeField(doi);
+        file << '\n';
+    }
+
+    return file.good();
+}

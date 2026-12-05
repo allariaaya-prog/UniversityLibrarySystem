@@ -58,4 +58,6 @@ public:
     bool loadSavedResources(const std::string& filename);
 
     bool saveSavedResources(const std::string& filename) const;
+
+    bool exportSavedResources(const std::string& filename) const;
 };

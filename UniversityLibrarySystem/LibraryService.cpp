@@ -112,3 +112,12 @@ bool LibraryService::saveSavedResources(const std::string& filename) const
         filename
     );
 }
+
+bool LibraryService::exportSavedResources(const std::string& filename) const
+{
+    return dataManager.exportSavedResourcesToCSV(
+        savedResourceList,
+        catalog,
+        filename
+    );
+}

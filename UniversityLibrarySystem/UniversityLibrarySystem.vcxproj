@@ -144,9 +144,6 @@
     <ClCompile Include="SearchService.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="README.md" />
-  </ItemGroup>
-  <ItemGroup>
     <ClInclude Include="Book.h" />
     <ClInclude Include="Article.h" />
     <ClInclude Include="CatalogManager.h" />

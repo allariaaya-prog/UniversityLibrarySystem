@@ -20,6 +20,7 @@ void ConsoleUI::displayMainMenu() const
     std::cout << "4. Sort Resources\n";
     std::cout << "5. View Saved Resources\n";
     std::cout << "0. Exit\n";
+    std::cout << "6. Export Saved Resources to CSV\n";
 
     std::cout << "----------------------------------------\n";
 }
@@ -81,7 +82,7 @@ int ConsoleUI::getMenuChoice() const
 
         if (std::cin >> choice)
         {
-            if (choice >= 0 && choice <= 5)
+            if (choice >= 0 && choice <= 6)
             {
                 std::cin.ignore(
                     std::numeric_limits<std::streamsize>::max(),
@@ -91,7 +92,7 @@ int ConsoleUI::getMenuChoice() const
                 return choice;
             }
 
-            std::cout << "Invalid choice. Please select from 0 to 5.\n";
+            std::cout << "Invalid choice. Please select from 0 to 6.\n";
         }
         else
         {
@@ -150,6 +151,10 @@ void ConsoleUI::run()
 
         case 5:
             handleSavedResources();
+            break;
+
+        case 6:
+            handleExportSavedResources();
             break;
 
         case 0:
@@ -483,4 +488,28 @@ void ConsoleUI::handleSavedResources()
     {
         std::cout << "\nInvalid option.\n";
     }
+}
+
+
+void ConsoleUI::handleExportSavedResources()
+{
+    const std::vector<const Resource*> savedResources =
+        libraryService.getSavedResources();
+
+    if (savedResources.empty())
+    {
+        std::cout << "\nNo saved resources to export.\n";
+        return;
+    }
+
+    const std::string filename = "saved_resources.csv";
+
+    bool success =
+        libraryService.exportSavedResources(filename);
+
+    if (success)
+        std::cout << "\nSaved resources exported successfully to "
+        << filename << ".\n";
+    else
+        std::cout << "\nFailed to export saved resources.\n";
 }

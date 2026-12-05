@@ -1,10 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
     <Filter Include="include">
       <UniqueIdentifier>{370b327b-1968-4502-8fe4-b4d98881fc36}</UniqueIdentifier>
     </Filter>
@@ -35,16 +31,6 @@
     </Filter>
     <Filter Include="include\infrastructure">
       <UniqueIdentifier>{02ccd0c6-8ebb-412b-a06d-6f311c33b515}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="data">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="tests">
-      <UniqueIdentifier>{c365715b-3fd0-4782-a9b0-729062dc0780}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="docs">
-      <UniqueIdentifier>{914de1cb-a0b9-499e-a6a6-4b0cb3f455e8}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -82,29 +68,26 @@
       <Filter>src\domain</Filter>
     </ClCompile>
     <ClCompile Include="CatalogManager.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
-    <ClCompile Include="SearchEngine.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceFilter.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceSorter.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
-    <ClCompile Include="DataManager.cpp">
-      <Filter>src\domain</Filter>
+      <Filter>src\application</Filter>
     </ClCompile>
     <ClCompile Include="ExternalLinkOpener.cpp">
-      <Filter>src\domain</Filter>
+      <Filter>src\application</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceFilter.cpp">
+      <Filter>src\application</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceSorter.cpp">
+      <Filter>src\application</Filter>
     </ClCompile>
     <ClCompile Include="SavedResourceList.cpp">
-      <Filter>src\domain</Filter>
+      <Filter>src\application</Filter>
     </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="README.md" />
+    <ClCompile Include="SearchEngine.cpp">
+      <Filter>src\application</Filter>
+    </ClCompile>
+    <ClCompile Include="DataManager.cpp">
+      <Filter>src\infrastructure</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Book.h">

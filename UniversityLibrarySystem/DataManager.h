@@ -29,4 +29,10 @@ public:
         const CatalogManager& catalog,
         const std::string& filename
     ) const;
+
+    bool exportSavedResourcesToCSV(
+        const SavedResourceList& savedList,
+        const CatalogManager& catalog,
+        const std::string& filename
+    ) const;
 };

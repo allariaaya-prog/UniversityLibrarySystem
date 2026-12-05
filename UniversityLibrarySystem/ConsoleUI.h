@@ -24,6 +24,7 @@ private:
     );
 
     void displayResourceDetails(const Resource* resource);
+    void handleExportSavedResources();
 
 public:
     void run();
