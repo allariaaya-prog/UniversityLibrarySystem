@@ -153,6 +153,9 @@
       <Project>{a8b9ebc8-6f20-4a08-a7f4-ff73eede2e5f}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="resource-dataset-sources.md" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

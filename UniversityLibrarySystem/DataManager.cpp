@@ -10,7 +10,8 @@
 #include <string>
 #include <vector>
 #include <ctime>
-#include<iostream>
+#include <unordered_set>
+#include <utility>
 
 
 bool DataManager::saveToFile(
@@ -72,14 +73,34 @@ bool DataManager::loadFromFile(
     if (!file.is_open())
         return false;
 
+    // Store parsed resources temporarily before modifying the catalog.
+    std::vector<std::unique_ptr<Resource>> loadedResources;
+    std::unordered_set<std::string> loadedIds;
+
     std::string resourceType;
 
+    // Get the current year once before processing records.
+    std::time_t now = std::time(nullptr);
+    std::tm localTime{};
+
+    if (localtime_s(&localTime, &now) != 0)
+        return false;
+
+    const int currentYear = localTime.tm_year + 1900;
+
+    // Check whether a required string field is empty.
+    auto isEmpty = [](const std::string& value)
+        {
+            return value.find_first_not_of(" \t\n\r") == std::string::npos;
+        };
+
+    // Read and validate all records before adding them to the catalog.
     while (file >> resourceType)
     {
         std::string id;
         std::string title;
         std::string author;
-        int publicationYear;
+        int publicationYear{};
         std::string description;
         std::string resourceUrl;
         std::string specificField;
@@ -94,22 +115,8 @@ bool DataManager::loadFromFile(
         {
             return false;
         }
-        // Validate required fields.
-        auto isEmpty = [](const std::string& value)
-            {
-                return value.find_first_not_of(" \t\n\r") == std::string::npos;
-            };
 
-        // Get the current year.
-        std::time_t now = std::time(nullptr);
-        std::tm localTime{};
-
-        if (localtime_s(&localTime, &now) != 0)
-            return false;
-
-        int currentYear = localTime.tm_year + 1900;
-
-        // Reject incomplete or invalid records.
+        // Validate required fields and publication year.
         if (isEmpty(id) ||
             isEmpty(title) ||
             isEmpty(author) ||
@@ -118,6 +125,15 @@ bool DataManager::loadFromFile(
         {
             return false;
         }
+
+        // Reject IDs that already exist in the catalog.
+        if (catalog.getResourceById(id) != nullptr)
+            return false;
+
+        // Reject duplicate IDs within the loaded file.
+        if (!loadedIds.insert(id).second)
+            return false;
+
         std::unique_ptr<Resource> resource;
 
         if (resourceType == "BOOK")
@@ -149,13 +165,21 @@ bool DataManager::loadFromFile(
             return false;
         }
 
-        if (!catalog.addResource(resource))
-        {
-            return false;
-        }
+        loadedResources.push_back(std::move(resource));
     }
 
-    return file.eof();
+    // Reject file reading errors.
+    if (!file.eof())
+        return false;
+
+    // Commit the loaded resources only after successful validation.
+    for (auto& resource : loadedResources)
+    {
+        if (!catalog.addResource(resource))
+            return false;
+    }
+
+    return true;
 }
 
 bool DataManager::saveSavedResources(

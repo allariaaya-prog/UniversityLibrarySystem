@@ -100,4 +100,7 @@
       <Filter>include\application</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="resource-dataset-sources.md" />
+  </ItemGroup>
 </Project>

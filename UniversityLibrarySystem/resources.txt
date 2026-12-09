@@ -1,2 +1,14 @@
-BOOK "B001" "Clean Code" "Robert C. Martin" 2008 "A book about software craftsmanship" "https://example.com/book" "9780132350884"
-ARTICLE "A001" "Software Engineering" "Ian Sommerville" 2020 "An academic article about software engineering" "https://example.com/article" "10.1234/example"
+
+BOOK "B001" "Clean Code: A Handbook of Agile Software Craftsmanship" "Robert C. Martin" 2008 "A practical guide to writing readable, maintainable, and well-structured software through coding principles and professional practices." "https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship/P200000009044/9780132350884" "9780132350884"
+
+BOOK "B002" "Design Patterns: Elements of Reusable Object-Oriented Software" "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides" 1994 "Introduces 23 reusable object-oriented design patterns that address recurring software design problems." "https://www.pearson.com/en-us/subject-catalog/p/design-patterns-elements-of-reusable-object-oriented-software/P200000009480/9780201633610" "9780201633610"
+
+BOOK "B003" "Head First Design Patterns" "Eric Freeman, Elisabeth Robson, Kathy Sierra, Bert Bates" 2020 "An accessible introduction to object-oriented design patterns, using examples and practical explanations." "https://www.oreilly.com/library/view/head-first-design/9781492077992/" "9781492077992"
+
+BOOK "B004" "Refactoring: Improving the Design of Existing Code" "Martin Fowler" 2018 "Explains how to improve the internal structure of existing software while preserving its external behavior, with practical refactoring techniques." "https://www.pearson.com/en-us/subject-catalog/p/refactoring-improving-the-design-of-existing-code/P200000000254/9780134757599" "9780134757599"
+
+ARTICLE "A001" "Requirements Engineering Tools: An Evaluation" "Juan M. Carrillo de Gea, Christof Ebert, Mohamed Hosni, Aurora Vizcaino, Joaquin Nicolas, Jose L. Fernandez-Aleman" 2021 "Evaluates tools that support requirements engineering activities, including requirements elicitation, documentation, analysis, and management." "https://ieeexplore.ieee.org/abstract/document/9408308" "10.1109/MS.2021.3058394"
+
+ARTICLE "A002" "Integration of Software Architecture in Requirements Elicitation for Rapid Software Development" "Maryam Gillani, Hafiz Adnan Niaz, Ata Ullah" 2022 "Examines how software architecture can be integrated into requirements elicitation to improve the relationship between software requirements and architectural design." "https://ieeexplore.ieee.org/abstract/document/9780375" "10.1109/ACCESS.2022.3177659"
+
+ARTICLE "A003" "Requirements Engineering for Research Software: A Vision" "Adrian Bajraktari, Michelle Binder, Andreas Vogelsang" 2024 "Explores requirements engineering practices and challenges in research software development, based on interviews with researchers." "https://ieeexplore.ieee.org/document/10628474/" "10.1109/RE59067.2024.00050"
