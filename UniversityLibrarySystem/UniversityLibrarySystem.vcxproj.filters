@@ -40,12 +40,6 @@
     <ClCompile Include="LibraryService.cpp">
       <Filter>src\presentation</Filter>
     </ClCompile>
-    <ClCompile Include="SearchService.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceService.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
     <ClCompile Include="User.cpp">
       <Filter>src\domain</Filter>
     </ClCompile>
