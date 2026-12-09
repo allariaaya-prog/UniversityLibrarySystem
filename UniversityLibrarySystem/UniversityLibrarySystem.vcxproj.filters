@@ -46,12 +46,6 @@
     <ClCompile Include="ResourceService.cpp">
       <Filter>src\application</Filter>
     </ClCompile>
-    <ClCompile Include="Article.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
-    <ClCompile Include="Book.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
     <ClCompile Include="User.cpp">
       <Filter>src\domain</Filter>
     </ClCompile>
@@ -64,25 +58,7 @@
     <ClCompile Include="main.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="Resource.cpp">
-      <Filter>src\domain</Filter>
-    </ClCompile>
-    <ClCompile Include="CatalogManager.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
     <ClCompile Include="ExternalLinkOpener.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceFilter.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
-    <ClCompile Include="ResourceSorter.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
-    <ClCompile Include="SavedResourceList.cpp">
-      <Filter>src\application</Filter>
-    </ClCompile>
-    <ClCompile Include="SearchEngine.cpp">
       <Filter>src\application</Filter>
     </ClCompile>
     <ClCompile Include="DataManager.cpp">
@@ -90,15 +66,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Book.h">
-      <Filter>include\domain</Filter>
-    </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>include\domain</Filter>
-    </ClInclude>
-    <ClInclude Include="Article.h">
-      <Filter>include\domain</Filter>
-    </ClInclude>
     <ClInclude Include="CatalogManager.h">
       <Filter>include\application</Filter>
     </ClInclude>

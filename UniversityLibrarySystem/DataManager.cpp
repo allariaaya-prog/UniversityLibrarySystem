@@ -9,6 +9,8 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <ctime>
+#include<iostream>
 
 
 bool DataManager::saveToFile(
@@ -92,7 +94,30 @@ bool DataManager::loadFromFile(
         {
             return false;
         }
+        // Validate required fields.
+        auto isEmpty = [](const std::string& value)
+            {
+                return value.find_first_not_of(" \t\n\r") == std::string::npos;
+            };
 
+        // Get the current year.
+        std::time_t now = std::time(nullptr);
+        std::tm localTime{};
+
+        if (localtime_s(&localTime, &now) != 0)
+            return false;
+
+        int currentYear = localTime.tm_year + 1900;
+
+        // Reject incomplete or invalid records.
+        if (isEmpty(id) ||
+            isEmpty(title) ||
+            isEmpty(author) ||
+            publicationYear < 1 ||
+            publicationYear > currentYear)
+        {
+            return false;
+        }
         std::unique_ptr<Resource> resource;
 
         if (resourceType == "BOOK")
@@ -124,7 +149,10 @@ bool DataManager::loadFromFile(
             return false;
         }
 
-        catalog.addResource(resource);
+        if (!catalog.addResource(resource))
+        {
+            return false;
+        }
     }
 
     return file.eof();

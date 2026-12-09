@@ -124,28 +124,18 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CatalogManager.cpp" />
     <ClCompile Include="DataManager.cpp" />
     <ClCompile Include="ExternalLinkOpener.cpp" />
-    <ClCompile Include="Resource.cpp" />
-    <ClCompile Include="ResourceFilter.cpp" />
-    <ClCompile Include="ResourceSorter.cpp" />
-    <ClCompile Include="SavedResourceList.cpp" />
-    <ClCompile Include="SearchEngine.cpp" />
     <ClCompile Include="User.cpp" />
-    <ClCompile Include="Book.cpp" />
     <ClCompile Include="consoleUI.cpp" />
     <ClCompile Include="DataLoader.cpp" />
     <ClCompile Include="FileRepository.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="LibraryService.cpp" />
-    <ClCompile Include="Article.cpp" />
     <ClCompile Include="ResourceService.cpp" />
     <ClCompile Include="SearchService.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Book.h" />
-    <ClInclude Include="Article.h" />
     <ClInclude Include="CatalogManager.h" />
     <ClInclude Include="ConsoleUI.h" />
     <ClInclude Include="DataManager.h" />
@@ -153,11 +143,15 @@
     <ClInclude Include="FileResourceRepository.h" />
     <ClInclude Include="IResourceRepository.h" />
     <ClInclude Include="LibraryService.h" />
-    <ClInclude Include="Resource.h" />
     <ClInclude Include="ResourceFilter.h" />
     <ClInclude Include="ResourceSorter.h" />
     <ClInclude Include="SavedResourceList.h" />
     <ClInclude Include="SearchEngine.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LibrarySystemCore\LibrarySystemCore.vcxproj">
+      <Project>{a8b9ebc8-6f20-4a08-a7f4-ff73eede2e5f}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -27,7 +27,7 @@ void ConsoleUI::displayMainMenu() const
 
 void ConsoleUI::displayResources(
     const std::vector<const Resource*>& resources
-) 
+)
 {
     if (resources.empty())
     {
@@ -116,6 +116,7 @@ void ConsoleUI::run()
     else
         std::cout << "\nWarning: Could not load resources file.\n";
 
+    
     bool savedLoaded =
         libraryService.loadSavedResources("saved_resources.txt");
 
@@ -325,7 +326,7 @@ void ConsoleUI::handleSort()
 
 void ConsoleUI::displayResourceDetails(
     const Resource* resource
-) 
+)
 {
     if (resource == nullptr)
     {
