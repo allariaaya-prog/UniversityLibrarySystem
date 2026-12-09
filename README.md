@@ -1,195 +1,174 @@
+
 # University Library Resource Discovery System (ULRDS)
 
-A C++ console application designed to provide a unified and organized way to discover academic resources, including books and research articles.
+A C++ console-based application for discovering, organizing, and accessing academic resource information.
 
-ULRDS aims to simplify resource discovery by allowing users to search, explore, filter, and organize academic resources through a single interface.
+ULRDS provides a unified interface for exploring books and research articles through resource search, filtering, sorting, saved lists, and CSV export.
 
-The project is an independent software engineering project developed as a practical application of Systems Analysis and Design, Object-Oriented Programming, data structures, and software architecture principles.
-
----
+This is an independent software engineering project developed to apply Systems Analysis and Design, Object-Oriented Programming, data structures, and software architecture concepts in a practical implementation.
 
 ## Project Overview
 
-University libraries often provide access to different types of academic resources through separate platforms and services.
+University libraries often provide access to physical and digital academic resources through different platforms.
 
-At Al al-Bayt University, for example, students use different platforms to discover physical and digital resources.
+The University Library Resource Discovery System explores a complementary approach to organizing resource discovery through a single application.
 
-The University Library Resource Discovery System explores a complementary approach to organizing resource discovery through a unified interface.
+The project was developed with Al al-Bayt University's library environment as its investigation context. It is an independent prototype, not an official university system.
 
-The application is designed to complement existing library platforms rather than replace them.
+## Features
 
-## Project Scope
+| Feature | Description |
+|---|---|
+| Resource Search | Search resources by title, author, and description. |
+| Resource Browsing | Browse the available resource collection. |
+| Filtering | Narrow results using supported resource attributes. |
+| Sorting | Organize resources according to selected sorting criteria. |
+| Resource Details | Display bibliographic information for a selected resource. |
+| External Access | Open the external URL associated with a resource. |
+| Saved Resources | Save and remove resources from a local saved list. |
+| Data Persistence | Store and reload resource and saved-list data using local files. |
+| CSV Export | Export saved resources into a CSV file. |
 
-ULRDS is an independent prototype that operates using locally stored resource records.
+## Technology Stack
 
-**Important boundaries:**
+- **Language:** C++
+- **Programming Paradigm:** Object-Oriented Programming
+- **Standard Library:** C++ Standard Library (STL)
+- **Data Storage:** Local text files
+- **Export Format:** CSV
+- **Development Environment:** Microsoft Visual Studio
+- **Version Control:** Git and GitHub
 
-- It does not replace the university's official library management systems.
-- It does not connect directly to university databases or subscribed academic databases.
-- It does not perform borrowing or returning operations.
-- It does not provide verified real-time availability information.
-- Resource records are managed independently within the application.
+## Architecture
 
-The initial implementation focuses on books and academic articles, with an architecture that can support additional resource types in the future.
+The application follows a **Layered Modular Monolithic Architecture** organized around four logical layers.
 
-## Core Features (MVP)
+### Presentation Layer
+Provides the console interface, menu navigation, input handling, and output presentation.
 
-The following features define the target scope of the Minimum Viable Product (MVP):
+### Application Layer
+Coordinates the system's operations and use cases.
 
-| ID | Feature | Description |
-|---|---|---|
-| FR-01 | Resource Search | Search resources by keywords across titles, authors, and descriptions. |
-| FR-02 | Unified Results | Display different resource types through a consistent results interface. |
-| FR-03 | Filtering and Sorting | Filter resources by type, author, and publication year, and sort results by title or year. |
-| FR-04 | Resource Details | Display detailed bibliographic information about selected resources. |
-| FR-05 | External Access | Provide original resource links when available. |
-| FR-06 | Saved Resources | Allow users to save resources locally for future reference. |
-| FR-07 | Data Export | Export saved resources into CSV format. |
-
-*These requirements describe the intended MVP functionality. Implementation is ongoing, and individual features will be marked complete as they are developed and tested.*
-
-## System Architecture
-
-The application follows a **Layered Modular Monolithic Architecture** consisting of four primary layers.
-
-### 1. Presentation Layer
-Responsible for user interaction through the console interface.
-
-Responsibilities:
-- Displaying menus and results.
-- Receiving user input.
-- Validating input.
-- Presenting resource information.
-
-### 2. Application Layer
-Coordinates application operations and implements the main use cases.
-
-Planned components include:
-- SearchService
-- ResourceService
-- SavedListService
+Main components include:
+- LibraryService
 - SearchEngine
 - ResourceFilter
 - ResourceSorter
+- SavedResourceList
 
-### 3. Domain Layer
-Contains the core entities, business rules, and abstractions of the system.
+### Domain Layer
+Represents the core concepts and resource model.
 
-Planned components include:
+Main components include:
 - Resource
 - Book
 - Article
 - CatalogManager
-- SavedList
-- Repository and exporter interfaces.
 
-### 4. Infrastructure Layer
-Handles technical implementation details, particularly file operations and data persistence.
+The Resource class provides a common abstract interface for specialized resource types.
 
-Planned components include:
-- FileResourceRepository
-- FileSavedListRepository
-- CsvResourceExporter
+### Infrastructure Layer
+Handles external technical concerns, including:
+- Local file persistence through DataManager.
+- External URL opening through ExternalLinkOpener.
+- CSV export.
 
-Infrastructure components implement the abstractions defined by the core system.
+The architecture separates resource management and application operations from storage and operating-system-specific functionality.
 
-The architecture aims to maintain separation of concerns, low coupling, high cohesion, and maintainability.
+## Data Model
 
-## Technology Stack
+The system currently supports two resource types:
 
-| Technology | Purpose |
-|---|---|
-| C++ | Core application development |
-| Object-Oriented Programming | Modeling resources and system components |
-| STL | Data management and algorithm implementation |
-| File Handling | Local data persistence |
-| Visual Studio | Development environment |
-| Git & GitHub | Version control and project documentation |
+- **Book:** Includes book-specific ISBN information.
+- **Article:** Includes article-specific DOI information.
+
+Both types inherit from the abstract Resource class and share common bibliographic attributes.
 
 ## Data Structures and Algorithms
 
-The project applies appropriate data structures and algorithms based on system requirements.
+The implementation uses data structures according to their role in the application:
 
-Potential applications include:
+- `std::vector<std::unique_ptr<Resource>>` manages resource ownership in the catalog.
+- `std::vector<const Resource*>` provides non-owning views of resources for search, filtering, and sorting operations.
+- `std::vector<std::string>` manages saved resource identifiers.
 
-- `std::vector` for managing resource collections.
-- `std::unordered_map` for efficient key-based lookup.
-- `std::map` for ordered data access where appropriate.
-- Linear search for initial resource retrieval.
-- Filtering algorithms for narrowing search results.
-- Sorting algorithms for organizing resources.
+The system implements:
+- Linear resource lookup.
+- Case-insensitive substring-based searching.
+- Filtering based on resource criteria.
+- Sorting using the C++ Standard Library.
 
-The selection of each structure and algorithm is guided by its actual purpose and complexity rather than introducing unnecessary technical complexity.
+## Data Persistence
+
+The application uses local text files to store resource records and saved resource identifiers.
+
+The persistence logic is encapsulated in DataManager, keeping file operations separate from the main resource discovery operations.
+
+Saved resources can also be exported to CSV format.
 
 ## Project Structure
 
-The project is organized into separate directories to maintain modularity and separation of responsibilities.
+The repository separates the console application from the reusable core library:
 
 ```text
-LibrarySystem/
+UniversityLibrarySystem/
+├── UniversityLibrarySystem/
+│   ├── Source files
+│   └── Application project
 │
-├── include/
-│   └── Domain and component declarations
-│
-├── src/
-│   └── Source file implementations
-│
-├── docs/
-│   └── Project documentation and design
-│
-├── tests/
-│   └── Test files
+├── LibrarySystemCore/
+│   ├── include/
+│   │   ├── domain/
+│   │   └── application/
+│   └── src/
+│       ├── domain/
+│       └── application/
 │
 └── README.md
 ```
 
-The directory structure may evolve as additional components are introduced.
+The Visual Studio solution contains the application project and the core library project.
 
-## Development Approach
+## Project Scope and Limitations
 
-Development follows a structured Systems Analysis and Design approach.
+ULRDS is an independent prototype that operates on a curated local dataset.
 
-The project progresses through the following stages:
+It:
+- Does not replace the university's official library systems.
+- Does not connect directly to university databases or subscribed academic databases.
+- Does not perform borrowing or returning operations.
+- Does not provide real-time library holdings or availability information.
+- Does not represent the complete collection of Al al-Bayt University Library.
 
-1. **Preliminary Investigation:** Examining the existing university library environment and identifying opportunities for improvement.
-2. **Requirements Analysis:** Defining functional and non-functional requirements and identifying system use cases.
-3. **System Design:** Establishing the architecture, class structure, component responsibilities, and data management approach.
-4. **Implementation:** Translating the approved design into modular C++ components.
-5. **Testing:** Verifying individual components and system functionality.
-6. **Documentation:** Recording design decisions, implementation details, and project progress.
+External links lead to publisher or publication pages. Full-text access may require institutional authorization or a subscription.
 
-## Current Development Status
+The current external-link implementation uses Windows Shell functionality; therefore, the application is currently intended for Windows environments.
 
-<badge>In Progress</badge>
+## Documentation
 
-The project is under active development.
+The project documentation covers:
 
-Implementation is carried out incrementally, with individual components developed, understood, and tested before moving to dependent components.
-
-The documented architecture and MVP requirements serve as the foundation for implementation.
-
-## Project Documentation
-
-The detailed project documentation covers:
-
-- Project identification and background.
-- Preliminary investigation of existing library systems.
-- Functional and non-functional requirements.
+- Project identification and objectives.
+- Preliminary investigation.
+- Stakeholders and requirements.
 - Use cases.
-- System architecture and design decisions.
+- System architecture.
 - Class structure and data model.
 - Data structures and algorithms.
-- Development roadmap.
+- Persistence and testing approach.
 
-## Project Objective
+The curated dataset and its source references are documented separately in `docs/resource-dataset-sources.md`.
 
-The primary objective is to develop a functional and maintainable software system while applying software engineering principles in practice.
+## Development Objective
 
-Beyond delivering the application, the project emphasizes understanding architectural decisions, implementing appropriate abstractions, managing dependencies, and developing software through a structured engineering process.
+The objective of this project is not only to deliver a working application, but also to apply software engineering practices throughout the development process.
+
+The project emphasizes modular design, separation of concerns, appropriate data structure selection, maintainability, and understanding the reasoning behind implementation decisions.
 
 ---
 
 **Project:** University Library Resource Discovery System (ULRDS)  
 **Language:** C++  
 **Application Type:** Console Application  
-**Development:** Independent Software Engineering Project
+**Architecture:** Layered Modular Monolith  
+**Platform:** Windows
