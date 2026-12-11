@@ -96,5 +96,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="resource-dataset-sources.md" />
+    <None Include="..\..\..\Downloads\books (1).csv" />
   </ItemGroup>
 </Project>
